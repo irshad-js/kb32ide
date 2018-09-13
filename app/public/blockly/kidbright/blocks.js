@@ -6,11 +6,11 @@
 var basic_colour = Blockly.Msg.BASIC_HUE;
 // var basic_colour = "#32D496";
 Blockly.Blocks["basic_led16x8"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.BASIC_LED16X8_TITLE)
 			.appendField("                                ")
-			.appendField(new Blockly.FieldImage("/icons/shift_left_24px.svg", 24, 24, "*", function(e) {
+			.appendField(new Blockly.FieldImage("/icons/shift_left_24px.svg", 24, 24, "*", function (e) {
 				for (var y = 0; y < 8; y++) {
 					for (var x = 0; x < 16; x++) {
 						if (x != 15) {
@@ -22,7 +22,7 @@ Blockly.Blocks["basic_led16x8"] = {
 					}
 				}
 			}, true))
-			.appendField(new Blockly.FieldImage("/icons/shift_right_24px.svg", 24, 24, "*", function(e) {
+			.appendField(new Blockly.FieldImage("/icons/shift_right_24px.svg", 24, 24, "*", function (e) {
 				for (var y = 0; y < 8; y++) {
 					for (var x = 15; x >= 0; x--) {
 						if (x != 0) {
@@ -34,7 +34,7 @@ Blockly.Blocks["basic_led16x8"] = {
 					}
 				}
 			}, true))
-			.appendField(new Blockly.FieldImage("/icons/shift_up_24px.svg", 24, 24, "*", function(e) {
+			.appendField(new Blockly.FieldImage("/icons/shift_up_24px.svg", 24, 24, "*", function (e) {
 				for (var y = 7; y >= 0; y--) {
 					for (var x = 0; x < 16; x++) {
 						if (y != 0) {
@@ -46,7 +46,7 @@ Blockly.Blocks["basic_led16x8"] = {
 					}
 				}
 			}, true))
-			.appendField(new Blockly.FieldImage("/icons/shift_down_24px.svg", 24, 24, "*", function(e) {
+			.appendField(new Blockly.FieldImage("/icons/shift_down_24px.svg", 24, 24, "*", function (e) {
 				for (var y = 0; y < 8; y++) {
 					for (var x = 0; x < 16; x++) {
 						if (y != 7) {
@@ -74,7 +74,7 @@ Blockly.Blocks["basic_led16x8"] = {
 };
 
 Blockly.Blocks["basic_led16x8_clr"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.BASIC_LED16X8_CLR_TITLE);
 		this.setPreviousStatement(true);
@@ -86,7 +86,7 @@ Blockly.Blocks["basic_led16x8_clr"] = {
 };
 
 Blockly.Blocks["basic_led16x8_2chars"] = {
-	init: function() {
+	init: function () {
 		/*this.jsonInit({
 			"type": "basic_led16x8_2chars",
 			"message0": Blockly.Msg.BASIC_LED16X8_2CHARS_TITLE + "%1",
@@ -112,7 +112,7 @@ Blockly.Blocks["basic_led16x8_2chars"] = {
 };
 
 Blockly.Blocks["basic_led16x8_scroll"] = {
-	init: function() {
+	init: function () {
 		this.appendValueInput('VALUE')
 			.appendField(Blockly.Msg.BASIC_LED16X8_SCROLL_TITLE);
 		this.setPreviousStatement(true);
@@ -124,7 +124,7 @@ Blockly.Blocks["basic_led16x8_scroll"] = {
 };
 
 Blockly.Blocks["basic_led16x8_scroll_when_ready"] = {
-	init: function() {
+	init: function () {
 		this.appendValueInput('VALUE')
 			.appendField(Blockly.Msg.BASIC_LED16X8_SCROLL_WHEN_READY_TITLE);
 		this.setPreviousStatement(true);
@@ -136,7 +136,7 @@ Blockly.Blocks["basic_led16x8_scroll_when_ready"] = {
 };
 
 Blockly.Blocks["basic_delay"] = {
-	init: function() {
+	init: function () {
 		// max 1 day delay = 86400 sec.
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.BASIC_DELAY_TITLE)
@@ -150,7 +150,7 @@ Blockly.Blocks["basic_delay"] = {
 };
 
 Blockly.Blocks["basic_forever"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.BASIC_FOREVER_TITLE);
 		this.appendStatementInput('HANDLER');
@@ -163,7 +163,7 @@ Blockly.Blocks["basic_forever"] = {
 };
 
 Blockly.Blocks["basic_string"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAKCAQAAAAqJXdxAAAAn0lEQVQI1z3OMa5BURSF4f/cQhAKjUQhuQmFNwGJEUi0RKN5rU7FHKhpjEH3TEMtkdBSCY1EIv8r7nFX9e29V7EBAOvu7RPjwmWGH/VuF8CyN9/OAdvqIXYLvtRaNjx9mMTDyo+NjAN1HNcl9ZQ5oQMM3dgDUqDo1l8DzvwmtZN7mnD+PkmLa+4mhrxVA9fRowBWmVBhFy5gYEjKMfz9AylsaRRgGzvZAAAAAElFTkSuQmCC', 12, 12, '*'))
 			.appendField(new Blockly.FieldTextInput('Hello World!'), 'VALUE')
@@ -183,7 +183,7 @@ Blockly.Blocks["basic_string"] = {
 var math_colour = Blockly.Msg.MATH_HUE;
 // var math_colour = "#7F94F8";
 Blockly.Blocks["math_number"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldNumber(0, -9999999, 9999999, 0.01), 'VALUE');
 		this.setOutput(true, 'Number');
@@ -196,7 +196,7 @@ Blockly.Blocks["math_number"] = {
 };
 
 Blockly.Blocks['math_arithmetic'] = {
-	init: function() {
+	init: function () {
 		this.appendValueInput('A')
 			.setCheck('Number');
 		this.appendDummyInput()
@@ -221,7 +221,7 @@ Blockly.Blocks['math_arithmetic'] = {
 };
 
 Blockly.Blocks['math_variables_set'] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.VARIABLES_SET_SET)
 			.appendField(new Blockly.FieldVariable("x"), "VAR")
@@ -238,7 +238,7 @@ Blockly.Blocks['math_variables_set'] = {
 };
 
 Blockly.Blocks['math_variables_get'] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldVariable("x"), "VAR");
 		this.setOutput(true, 'Number');
@@ -256,7 +256,7 @@ Blockly.Blocks['math_variables_get'] = {
 var logic_colour = Blockly.Msg.LOGIC_HUE;
 // var logic_colour = "#3597F6";
 Blockly.Blocks['logic_led16x8_scroll_ready'] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.LOGIC_LED16X8_SCROLL_READY_TITLE);
 		this.setOutput(true, 'Boolean');
@@ -269,7 +269,7 @@ Blockly.Blocks['logic_led16x8_scroll_ready'] = {
 };
 
 Blockly.Blocks['logic_sw1_pressed'] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.LOGIC_SW1_PRESSED_TITLE);
@@ -283,7 +283,7 @@ Blockly.Blocks['logic_sw1_pressed'] = {
 };
 
 Blockly.Blocks['logic_sw1_released'] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.LOGIC_SW1_RELEASED_TITLE);
@@ -297,7 +297,7 @@ Blockly.Blocks['logic_sw1_released'] = {
 };
 
 Blockly.Blocks['logic_sw2_pressed'] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.LOGIC_SW2_PRESSED_TITLE);
@@ -311,7 +311,7 @@ Blockly.Blocks['logic_sw2_pressed'] = {
 };
 
 Blockly.Blocks['logic_sw2_released'] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.LOGIC_SW2_RELEASED_TITLE);
@@ -330,7 +330,7 @@ Blockly.Blocks['logic_sw2_released'] = {
 var loop_colour = Blockly.Msg.LOOPS_HUE;;
 // var loop_colour = "#1DC020";
 Blockly.Blocks["loop_break"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.LOOP_BREAK_TITLE);
 		this.setPreviousStatement(true);
@@ -342,7 +342,7 @@ Blockly.Blocks["loop_break"] = {
 };
 
 Blockly.Blocks["loop_continue"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.LOOP_CONTINUE_TITLE);
 		this.setPreviousStatement(true);
@@ -359,7 +359,7 @@ Blockly.Blocks["loop_continue"] = {
 var wait_colour = Blockly.Msg.WAIT_HUE;;
 // var wait_colour = "#74B735";
 Blockly.Blocks["wait_led_matrix_ready"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.WAIT_LED_MATRIX_READY_TITLE);
 		this.setPreviousStatement(true);
@@ -371,7 +371,7 @@ Blockly.Blocks["wait_led_matrix_ready"] = {
 };
 
 Blockly.Blocks["wait_sw1_pressed"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.WAIT_SW1_PRESSED_TITLE);
@@ -384,7 +384,7 @@ Blockly.Blocks["wait_sw1_pressed"] = {
 };
 
 Blockly.Blocks["wait_sw1_released"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.WAIT_SW1_RELEASED_TITLE);
@@ -397,7 +397,7 @@ Blockly.Blocks["wait_sw1_released"] = {
 };
 
 Blockly.Blocks["wait_sw2_pressed"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.WAIT_SW2_PRESSED_TITLE);
@@ -410,7 +410,7 @@ Blockly.Blocks["wait_sw2_pressed"] = {
 };
 
 Blockly.Blocks["wait_sw2_released"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.WAIT_SW2_RELEASED_TITLE);
@@ -425,7 +425,7 @@ Blockly.Blocks["wait_sw2_released"] = {
 // =============================================================================
 // music
 // =============================================================================
-var music_colour=Blockly.Msg.MUSIC_HUE ;
+var music_colour = Blockly.Msg.MUSIC_HUE;
 // var music_colour="#FB8CC3";
 Blockly.Blocks["music_duration_opt"] = [
 	[{
@@ -461,7 +461,7 @@ Blockly.Blocks["music_duration_opt"] = [
 ];
 
 Blockly.Blocks["music_note"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/buzzer.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.MUSIC_NOTE_TITLE)
@@ -520,7 +520,7 @@ Blockly.Blocks["music_note"] = {
 };
 
 Blockly.Blocks["music_rest"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/buzzer.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.MUSIC_REST_TITLE)
@@ -1109,7 +1109,7 @@ Blockly.Blocks["music_scale_opt"] = [
 ];
 
 Blockly.Blocks["music_scale"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/buzzer.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.MUSIC_SCALE_TITLE)
@@ -1138,7 +1138,7 @@ Blockly.Blocks["music_scale"] = {
 				[Blockly.Msg.MUSIC_SCALE_BBMIN, "21"],
 				[Blockly.Msg.MUSIC_SCALE_BMAJ, "22"],
 				[Blockly.Msg.MUSIC_SCALE_BMIN, "23"]
-			], function(selectedIndex) {
+			], function (selectedIndex) {
 				this.sourceBlock_.inputList[1].fieldRow[1].menuGenerator_ = Blockly.Blocks["music_scale_opt"][selectedIndex];
 				this.sourceBlock_.inputList[1].fieldRow[1].setValue(Blockly.Blocks["music_scale_opt"][selectedIndex][0][1]);
 				return selectedIndex;
@@ -1147,9 +1147,9 @@ Blockly.Blocks["music_scale"] = {
 		//https://developers.google.com/blockly/guides/create-custom-blocks/dropdown-menus#dynamic_menu
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.MUSIC_NOTE_TITLE)
-			.appendField(new Blockly.FieldDropdown(function() {
+			.appendField(new Blockly.FieldDropdown(function () {
 				try {
-					if ((typeof(this.sourceBlock_) != "undefined") && (typeof(this.sourceBlock_.inputList) != "undefined")) {
+					if ((typeof (this.sourceBlock_) != "undefined") && (typeof (this.sourceBlock_.inputList) != "undefined")) {
 						var scale_dropdown = this.sourceBlock_.inputList[0].fieldRow[2];
 						return Blockly.Blocks["music_scale_opt"][scale_dropdown.value_];
 					}
@@ -1175,7 +1175,7 @@ Blockly.Blocks["music_scale"] = {
 };
 
 Blockly.Blocks["music_set_volume"] = {
-	init: function() {
+	init: function () {
 		// music volume 0 - 100 %
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/buzzer.png", 20, 20, "*"))
@@ -1191,7 +1191,7 @@ Blockly.Blocks["music_set_volume"] = {
 };
 
 Blockly.Blocks["music_get_volume"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/buzzer.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.MUSIC_GET_VOLUME_TITLE);
@@ -1207,10 +1207,10 @@ Blockly.Blocks["music_get_volume"] = {
 // =============================================================================
 // sensor
 // =============================================================================
-var sensor_colour= Blockly.Msg.SENSOR_HUE ;
+var sensor_colour = Blockly.Msg.SENSOR_HUE;
 // var sensor_colour="#CAC745";
 Blockly.Blocks["sensor_lm73"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sot23-6_1.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.SENSOR_LM73_TITLE);
@@ -1224,7 +1224,7 @@ Blockly.Blocks["sensor_lm73"] = {
 };
 
 Blockly.Blocks["sensor_ldr"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/ldr1.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.SENSOR_LDR_TITLE);
@@ -1238,7 +1238,7 @@ Blockly.Blocks["sensor_ldr"] = {
 };
 
 Blockly.Blocks["sensor_switch1"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.SENSOR_SWITCH1_TITLE);
@@ -1252,7 +1252,7 @@ Blockly.Blocks["sensor_switch1"] = {
 };
 
 Blockly.Blocks["sensor_switch2"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/sw12x12.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.SENSOR_SWITCH2_TITLE);
@@ -1268,10 +1268,10 @@ Blockly.Blocks["sensor_switch2"] = {
 // =============================================================================
 // rtc
 // =============================================================================
-var rtc_colour =Blockly.Msg.RTC_HUE;
+var rtc_colour = Blockly.Msg.RTC_HUE;
 // var rtc_colour = "#F38C5D";
 Blockly.Blocks["rtc_get"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GET_TITLE);
 		this.setOutput(true, 'String');
@@ -1284,7 +1284,7 @@ Blockly.Blocks["rtc_get"] = {
 };
 
 Blockly.Blocks["rtc_get_date"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GETDATE_TITLE);
 		this.setOutput(true, 'String');
@@ -1297,7 +1297,7 @@ Blockly.Blocks["rtc_get_date"] = {
 };
 
 Blockly.Blocks["rtc_get_time"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GETTIME_TITLE);
 		this.setOutput(true, 'String');
@@ -1310,7 +1310,7 @@ Blockly.Blocks["rtc_get_time"] = {
 };
 
 Blockly.Blocks["rtc_get_year"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GETYEAR_TITLE);
 		this.setOutput(true, 'Number');
@@ -1323,7 +1323,7 @@ Blockly.Blocks["rtc_get_year"] = {
 };
 
 Blockly.Blocks["rtc_get_month"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GETMONTH_TITLE);
 		this.setOutput(true, 'Number');
@@ -1336,7 +1336,7 @@ Blockly.Blocks["rtc_get_month"] = {
 };
 
 Blockly.Blocks["rtc_get_day"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GETDAY_TITLE);
 		this.setOutput(true, 'Number');
@@ -1349,7 +1349,7 @@ Blockly.Blocks["rtc_get_day"] = {
 };
 
 Blockly.Blocks["rtc_get_hour"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GETHOUR_TITLE);
 		this.setOutput(true, 'Number');
@@ -1362,7 +1362,7 @@ Blockly.Blocks["rtc_get_hour"] = {
 };
 
 Blockly.Blocks["rtc_get_minute"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GETMINUTE_TITLE);
 		this.setOutput(true, 'Number');
@@ -1375,7 +1375,7 @@ Blockly.Blocks["rtc_get_minute"] = {
 };
 
 Blockly.Blocks["rtc_get_second"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(Blockly.Msg.RTC_GETSECOND_TITLE);
 		this.setOutput(true, 'Number');
@@ -1432,7 +1432,7 @@ Blockly.Blocks["comm_uart_writeln"] = {
 var io_colour = Blockly.Msg.IO_HUE;
 // var io_colour = "#F66563";
 Blockly.Blocks["output_write"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/banana.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.OUTPUT_WRITE_TITLE)
@@ -1455,7 +1455,7 @@ Blockly.Blocks["output_write"] = {
 };
 
 Blockly.Blocks["output_toggle"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/banana.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.OUTPUT_TOGGLE_TITLE)
@@ -1474,7 +1474,7 @@ Blockly.Blocks["output_toggle"] = {
 };
 
 Blockly.Blocks["output_read"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/banana.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.OUTPUT_READ_TITLE)
@@ -1493,7 +1493,7 @@ Blockly.Blocks["output_read"] = {
 };
 
 Blockly.Blocks["usbsw_write"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/usb_con.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.USBSW_WRITE_TITLE)
@@ -1512,7 +1512,7 @@ Blockly.Blocks["usbsw_write"] = {
 };
 
 Blockly.Blocks["usbsw_toggle"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/usb_con.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.USBSW_TOGGLE_TITLE);
@@ -1526,7 +1526,7 @@ Blockly.Blocks["usbsw_toggle"] = {
 };
 
 Blockly.Blocks["usbsw_read"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/usb_con.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.USBSW_READ_TITLE);
@@ -1541,7 +1541,7 @@ Blockly.Blocks["usbsw_read"] = {
 };
 
 Blockly.Blocks["input_read"] = {
-	init: function() {
+	init: function () {
 		this.appendDummyInput()
 			.appendField(new Blockly.FieldImage("/icons/banana.png", 20, 20, "*"))
 			.appendField(Blockly.Msg.INPUT_READ_TITLE)
@@ -1566,7 +1566,7 @@ Blockly.Blocks["input_read"] = {
 // =============================================================================
 var advance_colour = Blockly.Msg.ADVANCE_HUE;
 Blockly.Blocks["advance_task"] = {
-	init: function() {
+	init: function () {
 		this.jsonInit({
 			"type": "advance_task",
 			"message0": "%1 %2 %3",
@@ -1612,7 +1612,7 @@ Blockly.Blocks["advance_task"] = {
 };*/
 
 Blockly.Blocks["rtc_cal"] = {
-	init: function() {
+	init: function () {
 		this.jsonInit({
 			"type": "rtc_cal",
 			"message0": Blockly.Msg.RTC_CAL_TITLE + "%1",
@@ -1639,7 +1639,7 @@ Blockly.Blocks["rtc_cal"] = {
 };
 
 Blockly.Blocks["rtc_cal_coarse"] = {
-	init: function() {
+	init: function () {
 		this.jsonInit({
 			"type": "rtc_cal_coarse",
 			"message0": Blockly.Msg.RTC_CAL_COARSE_TITLE + "%1",
@@ -1664,3 +1664,149 @@ Blockly.Blocks["rtc_cal_coarse"] = {
 		});
 	}
 };
+
+// =============================================================================
+//math Addiditon
+// =============================================================================
+Blockly.Blocks["math_single"] = {
+	init: function () {
+		this.jsonInit({
+			"type": "math_single",
+			"message0": "%1 %2",
+			"args0": [{
+					"type": "field_dropdown",
+					"name": "OP",
+					"options": [
+						["%{BKY_MATH_SINGLE_OP_ROOT}", 'ROOT'],
+						["%{BKY_MATH_SINGLE_OP_ABSOLUTE}", 'ABS'],
+						['-', 'NEG'],
+						['ln', 'LN'],
+						['log10', 'LOG10'],
+						['e^', 'EXP'],
+						['10^', 'POW10']
+					]
+				},
+				{
+					"type": "input_value",
+					"name": "NUM",
+					"check": "Number"
+				}
+			],
+			"output": "Number",
+			"colour": math_colour,
+			"helpUrl": "%{BKY_MATH_SINGLE_HELPURL}",
+			"extensions": ["math_op_tooltip"]
+		});
+	}
+}
+Blockly.Blocks['math_trig'] = {
+	init: function () {
+		this.jsonInit({
+			"type": "math_trig",
+			"message0": "%1 %2",
+			"args0": [{
+					"type": "field_dropdown",
+					"name": "OP",
+					"options": [
+						["%{BKY_MATH_TRIG_SIN}", "SIN"],
+						["%{BKY_MATH_TRIG_COS}", "COS"],
+						["%{BKY_MATH_TRIG_TAN}", "TAN"],
+						["%{BKY_MATH_TRIG_ASIN}", "ASIN"],
+						["%{BKY_MATH_TRIG_ACOS}", "ACOS"],
+						["%{BKY_MATH_TRIG_ATAN}", "ATAN"]
+					]
+				},
+				{
+					"type": "input_value",
+					"name": "NUM",
+					"check": "Number"
+				}
+			],
+			"output": "Number",
+			"colour": math_colour,
+			"helpUrl": "%{BKY_MATH_TRIG_HELPURL}",
+			"extensions": ["math_op_tooltip"]
+		});
+	}
+}
+Blockly.Blocks['math_round'] = {
+	init: function () {
+		this.jsonInit({
+			"type": "math_round",
+			"message0": "%1 %2",
+			"args0": [{
+					"type": "field_dropdown",
+					"name": "OP",
+					"options": [
+						["%{BKY_MATH_ROUND_OPERATOR_ROUND}", "ROUND"],
+						["%{BKY_MATH_ROUND_OPERATOR_ROUNDUP}", "ROUNDUP"],
+						["%{BKY_MATH_ROUND_OPERATOR_ROUNDDOWN}", "ROUNDDOWN"]
+					]
+				},
+				{
+					"type": "input_value",
+					"name": "NUM",
+					"check": "Number"
+				}
+			],
+			"output": "Number",
+			"colour": math_colour,
+			"helpUrl": "%{BKY_MATH_ROUND_HELPURL}",
+			"tooltip": "%{BKY_MATH_ROUND_TOOLTIP}"
+		});
+	}
+}
+Blockly.Blocks['math_random_int'] = {
+	init: function () {
+		this.jsonInit({
+			"type": "math_random_int",
+			"message0": "%{BKY_MATH_RANDOM_INT_TITLE}",
+			"args0": [{
+					"type": "input_value",
+					"name": "FROM",
+					"check": "Number"
+				},
+				{
+					"type": "input_value",
+					"name": "TO",
+					"check": "Number"
+				}
+			],
+			"inputsInline": true,
+			"output": "Number",
+			"colour": math_colour,
+			"tooltip": "%{BKY_MATH_RANDOM_INT_TOOLTIP}",
+			"helpUrl": "%{BKY_MATH_RANDOM_INT_HELPURL}"
+		});
+	}
+}
+Blockly.Blocks['math_number_property'] = {
+	init: function () {
+		this.jsonInit({
+			"type": "math_number_property",
+			"message0": "%1 %2",
+			"args0": [{
+					"type": "input_value",
+					"name": "NUMBER_TO_CHECK",
+					"check": "Number"
+				},
+				{
+					"type": "field_dropdown",
+					"name": "PROPERTY",
+					"options": [
+						["%{BKY_MATH_IS_EVEN}", "EVEN"],
+						["%{BKY_MATH_IS_ODD}", "ODD"],
+						["%{BKY_MATH_IS_PRIME}", "PRIME"],
+						["%{BKY_MATH_IS_POSITIVE}", "POSITIVE"],
+						["%{BKY_MATH_IS_NEGATIVE}", "NEGATIVE"],
+					]
+				}
+			],
+			"inputsInline": true,
+			"output": "Boolean",
+			"colour": math_colour,
+			"tooltip": "%{BKY_MATH_IS_TOOLTIP}",
+			"mutator": "math_is_divisibleby_mutator"
+		});
+	}
+}
