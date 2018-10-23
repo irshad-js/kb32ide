@@ -385,7 +385,7 @@ module.exports = function(app, Config, Log) {
 			if (sta_password !== '') {
 				// set wifi and enable wifi
 				start_wifi_code = 'wifi_sta_start(CONFIG_WIFI_SSID, CONFIG_WIFI_PASSWORD);\n';
-				if (enable_iot == 'true') {
+				if (enable_iot === 'true') {
 					start_iot_code = 'kbiot_init(KBSERIAL, CLIENTID, USERNAME, PASSWORD);\n\n';
 				}
 			}
@@ -467,7 +467,7 @@ module.exports = function(app, Config, Log) {
 			}
 
 			if (use_prime_func === true) {
-				prime_func_code = 
+				prime_func_code =
 					'bool check_is_prime(int num){\n' +
 					'	bool isPrime = true; \n' +
 					'	for(int i = 2; i <= int(sqrt(num)); ++i)\n' +
@@ -480,10 +480,10 @@ module.exports = function(app, Config, Log) {
 					'	return isPrime;\n' +
 					'  }\n';
 			}
-			
+
 			var user_app_code =
 				'#include <stdio.h>\n' +
-				'#include <math.h>\n' + 
+				'#include <math.h>\n' +
 				'#include "freertos/FreeRTOS.h"\n' +
 				'#include "freertos/task.h"\n' +
 				'#include "esp_system.h"\n' +
@@ -507,7 +507,7 @@ module.exports = function(app, Config, Log) {
 				'#define PASSWORD ""\n' +
 				'#define CONFIG_WIFI_SSID "' + sta_ssid + '"\n' +
 				'#define CONFIG_WIFI_PASSWORD "' + sta_password + '"\n\n' +
-				'#define PI 3.14159265' + '\n' + 
+				'#define PI 3.14159265' + '\n' +
 				// ===
 				'extern PORTS ports;\n' +
 				'extern BUTTON12 button12;\n' +
@@ -519,10 +519,20 @@ module.exports = function(app, Config, Log) {
 				'extern MCP7940N mcp7940n;\n\n' +
 				var_str +
 				prime_func_code +
-				task_code + '\n' +
-				'void user_app(void) {\n' +
+				// init wifi task
+				'void iotTask(void *pvParameters) {\n' +
 				start_wifi_code +
 				start_iot_code +
+				'vTaskDelay(500 / portTICK_RATE_MS);\n' +
+				'    vTaskDelete(NULL);\n' +
+				'}\n' +
+				// end init wifi task
+				task_code + '\n' +
+				'void user_app(void) {\n' +
+				'srand(mcp7940n.get(5));\n' + // random seed
+				// start_wifi_code +
+				// start_iot_code +
+				'xTaskCreatePinnedToCore(iotTask, "iotTask", USERAPP_STACK_SIZE_MIN, NULL, USERAPP_TASK_PRIORITY, NULL, ARDUINO_RUNNING_CORE);\n' +
 				setup_code +
 				task_fn_code +
 				'}\n';
