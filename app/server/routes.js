@@ -708,6 +708,9 @@ module.exports = function(app, Config, Log) {
 			var board_name = mac_addr.replace(/:/g, '-');
 			var user_app_dir = Config.process_dir + '/esp32/build/' + board_name;
 
+			if (!fs.existsSync(Config.process_dir + '/esp32/build/')) {
+				fs.mkdirSync(Config.process_dir + '/esp32/build/');
+			}
 			if (!fs.existsSync(user_app_dir)) {
 				fs.mkdirSync(user_app_dir);
 			}
