@@ -73,11 +73,10 @@ const LANG_USER_INFO_ARR = [{
 	value: 'captcha'
 }];
 
-
-const LANG_OPEN_FILE = 'Open File';
-const LANG_OPEN_FILE_TITLE = 'Open file from local storage';
 const LANG_NEW_FILE = 'New File';
 const LANG_NEW_FILE_TITLE = 'New file';
+const LANG_OPEN_FILE = 'Open File';
+const LANG_OPEN_FILE_TITLE = 'Open file from local storage';
 const LANG_SAVE_FILE = 'Save File';
 const LANG_SAVE_FILE_TITLE = 'Save file to local storage';
 const LANG_DELETE_FILE = 'Delete File';
@@ -113,8 +112,6 @@ const LANG_FILE_OVERWRITE = 'File exists, Would you like to overwrite it?';
 const LANG_FILE_DELETE_CONFIRM = 'Confirm to delete file?';
 const LANG_BUILD_SUCCESS = 'Build Success';
 
-const LANG_NEW_FILE_CONFIRM = "Are you sure to new file?";
-
 const LANG_ERROR_CODE_DEFAULT = 'Error';
 const LANG_ERROR_CODE = [
 	'Error',
@@ -126,7 +123,3 @@ const LANG_DO_NOT_TURN_OFF_YOUR_DEVICE = 'Please do not turn off device while Bo
 const LANG_UNDER_DEVELOPMENT = 'Under Development';
 
 const LANG_INSERT_MODE = 'Insert Mode';
-const LANG_WIFI_CONFIG = 'WIFI Config';
-const LANG_IOT_MODE = "Enable IOT";
-const LANG_QRCODE = "QR Code";
-const LANG_QR_CHECKING = "Scan QR Code to get board's mac address.";

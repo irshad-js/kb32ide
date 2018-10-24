@@ -226,19 +226,19 @@ Blockly.JavaScript['logic_led16x8_scroll_ready'] = function(block) {
 }
 
 Blockly.JavaScript['logic_sw1_pressed'] = function(block) {
-	return ['get_B1stateClicked() || button12.is_sw1_pressed()', Blockly.JavaScript.ORDER_ATOMIC];
+	return ['button12.is_sw1_pressed()', Blockly.JavaScript.ORDER_ATOMIC];
 }
 
 Blockly.JavaScript['logic_sw1_released'] = function(block) {
-	return ['(get_B1state() == 0 ) || button12.is_sw1_released()', Blockly.JavaScript.ORDER_ATOMIC];
+	return ['button12.is_sw1_released()', Blockly.JavaScript.ORDER_ATOMIC];
 }
 
 Blockly.JavaScript['logic_sw2_pressed'] = function(block) {
-	return ['get_B2stateClicked() || button12.is_sw2_pressed()', Blockly.JavaScript.ORDER_ATOMIC];
+	return ['button12.is_sw2_pressed()', Blockly.JavaScript.ORDER_ATOMIC];
 }
 
 Blockly.JavaScript['logic_sw2_released'] = function(block) {
-	return ['(get_B2state() == 0 ) || button12.is_sw2_released()', Blockly.JavaScript.ORDER_ATOMIC];
+	return ['button12.is_sw2_released()', Blockly.JavaScript.ORDER_ATOMIC];
 }
 
 // =============================================================================
@@ -281,27 +281,19 @@ Blockly.JavaScript['wait_led_matrix_ready'] = function(block) {
 };
 
 Blockly.JavaScript['wait_sw1_pressed'] = function(block) {
-	var code = 'while(1){if ((get_B1state() == 1 ) || (get_B1state() == 2 ) || button12.is_sw1_pressed()){if(get_B1state() == 2){set_B1release();} break;}}\n';
-	// button12.wait_sw1_pressed();\n
-	return code;
+	return 'button12.wait_sw1_pressed();\n';
 };
 
 Blockly.JavaScript['wait_sw1_released'] = function(block) {
-	var code = 'while(1){if ((get_B1state() == 0 ) || button12.is_sw1_released()){break;}}\n';
-	// return 'button12.wait_sw1_released();\n';
-	return code;
+	return 'button12.wait_sw1_released();\n';
 };
 
 Blockly.JavaScript['wait_sw2_pressed'] = function(block) {
-	var code = 'while(1){if ((get_B2state() == 1 ) || (get_B2state() == 2 ) || button12.is_sw2_pressed()){if(get_B2state() == 2){set_B2release();} break;}}\n';
-	// return 'button12.wait_sw2_pressed();\n';
-	return code;
+	return 'button12.wait_sw2_pressed();\n';
 };
 
 Blockly.JavaScript['wait_sw2_released'] = function(block) {
-	var code = 'while(1){if ((get_B2state() == 0 ) || button12.is_sw2_released()){break;}}\n';
-	// return 'button12.wait_sw2_released();\n';
-	return code;
+	return 'button12.wait_sw2_released();\n';
 };
 
 // =============================================================================
@@ -362,15 +354,15 @@ Blockly.JavaScript['sensor_ldr'] = function(block) {
 };
 
 Blockly.JavaScript['sensor_switch1'] = function(block) {
-	return [ '((int)get_B1stateClicked() || button12.sw1_get())',
-		// 'button12.sw1_get()',
+	return [
+		'button12.sw1_get()',
 		Blockly.JavaScript.ORDER_ATOMIC
 	];
 };
 
 Blockly.JavaScript['sensor_switch2'] = function(block) {
-	return [ '((int)get_B2stateClicked() || button12.sw2_get())',
-		// 'button12.sw2_get()',
+	return [
+		'button12.sw2_get()',
 		Blockly.JavaScript.ORDER_ATOMIC
 	];
 };

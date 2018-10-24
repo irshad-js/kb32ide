@@ -1,12 +1,15 @@
 {
-	"packages": "moment body-parser cookie-parser express jade serve-static rimraf decompress-zip jaguar serialport",
+	"packages": "moment body-parser cookie-parser express jade serve-static rimraf decompress-zip jaguar serialport strip-comments",
 	"standalone": true,
 	"server_timezone": 7.0,
 	"webserver": {
 		"port": 8000
 	},
 	"ide": {
-		"data_dir": "data",
+		"directories": {
+			"data": "data",
+			"plugins": "plugins"
+		},
 		"port_vid_pid": [
 			"04b4:0003",
 			"0403:6015"

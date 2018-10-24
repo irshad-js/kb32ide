@@ -281,17 +281,6 @@ goog.require('Blockly.Msg');
 /** @export */ Blockly.Msg.MATH_TRIG_TOOLTIP_COS = "Return the cosine of a degree (not radian).";
 /** @export */ Blockly.Msg.MATH_TRIG_TOOLTIP_SIN = "Return the sine of a degree (not radian).";
 /** @export */ Blockly.Msg.MATH_TRIG_TOOLTIP_TAN = "Return the tangent of a degree (not radian).";
-/** @export */ Blockly.Msg.MATH_MIN_MAX_TOOLTIP = "Return min or max number";
-/** @export */ Blockly.Msg.MATH_MIN = "min";
-/** @export */ Blockly.Msg.MATH_MAX = "max";
-/** @export */ Blockly.Msg.MATH_CONVERT_RA_DE = "radians to degrees";
-/** @export */ Blockly.Msg.MATH_CONVERT_DE_RA = "degrees to radians";
-/** @export */ Blockly.Msg.MATH_CONVERT_RA_DE_TOOLTIP="Convert between radians and degrees.";
-/** @export */ Blockly.Msg.MATH_CONVERT_RA_DE_TITLE="Convert";
-/** @export */ Blockly.Msg.MATH_FLOOR="floor";
-/** @export */ Blockly.Msg.MATH_CEILING="ceiling";
-/** @export */ Blockly.Msg.MATH_FLOOR_CEILING_TOOLTIP="Return floor or ceiling number.";
-
 /** @export */ Blockly.Msg.NEW_COLOUR_VARIABLE = "Create colour variable...";
 /** @export */ Blockly.Msg.NEW_NUMBER_VARIABLE = "Create number variable...";
 /** @export */ Blockly.Msg.NEW_STRING_VARIABLE = "Create string variable...";
@@ -430,20 +419,10 @@ goog.require('Blockly.Msg');
 /** @export */ Blockly.Msg.LISTS_INDEX_OF_INPUT_IN_LIST = Blockly.Msg.LISTS_INLIST;
 /** @export */ Blockly.Msg.PROCEDURES_DEFRETURN_COMMENT = Blockly.Msg.PROCEDURES_DEFNORETURN_COMMENT;
 
-
-/** @export */ Blockly.Msg.BASIC_HUE = "#5BA58C";
-/** @export */ Blockly.Msg.MATH_HUE = "#3A4F8B";
-/** @export */ Blockly.Msg.LOGIC_HUE = "#617E95";
-/** @export */ Blockly.Msg.LOOPS_HUE = "#56A668";
-/** @export */ Blockly.Msg.WAIT_HUE = "#759D61";
-/** @export */ Blockly.Msg.MUSIC_HUE = "#A15873";
-/** @export */ Blockly.Msg.SENSOR_HUE = "#9DA169";
-/** @export */ Blockly.Msg.RTC_HUE = "#B9926C";
-/** @export */ Blockly.Msg.IO_HUE = "#9E6E5E";
-/** @export */ Blockly.Msg.ADVANCE_HUE = "#92568E";
-/** @export */ Blockly.Msg.GAUGE_HUE = "#93A01E";
-/** @export */ Blockly.Msg.FEED_HUE = "#93A01E";
+/** @export */ Blockly.Msg.MATH_HUE = "230";
+/** @export */ Blockly.Msg.LOOPS_HUE = "120";
 /** @export */ Blockly.Msg.LISTS_HUE = "260";
+/** @export */ Blockly.Msg.LOGIC_HUE = "210";
 /** @export */ Blockly.Msg.VARIABLES_HUE = "330";
 /** @export */ Blockly.Msg.TEXTS_HUE = "160";
 /** @export */ Blockly.Msg.PROCEDURES_HUE = "290";
@@ -757,72 +736,3 @@ goog.require('Blockly.Msg');
 /** @export */ Blockly.Msg.CATEGORY_IO = "I/O";
 ///** @export */ Blockly.Msg.CATEGORY_COMM = "Comm";
 /** @export */ Blockly.Msg.CATEGORY_ADVANCE = "Advance";
-
-// publish gauge_iot blocks
-/** @export */ Blockly.Msg.GAUGE_IOT_TITLE = "Send data to";
-/** @export */ Blockly.Msg.GAUGE_IOT_TOOLTIP = "Get data then publish to Gauge IOT";
-/** @export */ Blockly.Msg.GAUGE_IOT_HELPURL = "";
-
-// config gauge title
-/** @export */ Blockly.Msg.MESSAGE_TO = "to";
-/** @export */ Blockly.Msg.GAUGE_TITLE_TITLE = "Config title ";
-/** @export */ Blockly.Msg.GAUGE_TITLE_TOOLTIP = "Send data to config gauge title";
-/** @export */ Blockly.Msg.GAUGE_TITLE_HELPURL = "";
-/** @export */ Blockly.Msg.GAUGE_G1 = "Gauge1";
-/** @export */ Blockly.Msg.GAUGE_G2 = "Gauge2";
-
-// config gauge unit
-/** @export */ Blockly.Msg.GAUGE_UNIT_TITLE = "Config unit";
-/** @export */ Blockly.Msg.GAUGE_UNIT_TOOLTIP = "Send data to config gauge unit";
-/** @export */ Blockly.Msg.GAUGE_UNIT_HELPURL = "";
-
-// config gauge color
-/** @export */ Blockly.Msg.GAUGE_COLOR_TITLE = "Config color";
-/** @export */ Blockly.Msg.GAUGE_COLOR_TOOLTIP = "Send data to config gauge color";
-/** @export */ Blockly.Msg.GAUGE_COLOR_HELPURL = "";
-
-// publish gauge min max blocks
-/** @export */ Blockly.Msg.GAUGE_MINMAX_TITLE = "Config max value of";
-/** @export */ Blockly.Msg.GAUGE_MIN_TITLE = "Min :";
-/** @export */ Blockly.Msg.GAUGE_MAX_TITLE = "Max :";
-/** @export */ Blockly.Msg.GAUGE_MINMAX_TOOLTIP = "Send data to config minimum and maximum value of gauge";
-/** @export */ Blockly.Msg.GAUGE_MINMAX_HELPURL = "";
-
-// publish feed_iot blocks
-/** @export */ Blockly.Msg.FEED_IOT_TITLE = "Send data to";
-/** @export */ Blockly.Msg.FEED_IOT_TOOLTIP = "Get data then publish to graph IOT";
-/** @export */ Blockly.Msg.FEED_IOT_HELPURL = "";
-
-// config feed title
-/** @export */ Blockly.Msg.FEED_TITLE_TITLE = "Config title ";
-/** @export */ Blockly.Msg.FEED_TITLE_TOOLTIP = "Send data to config field title";
-/** @export */ Blockly.Msg.FEED_TITLE_HELPURL = "";
-
-// config feed main title
-/** @export */ Blockly.Msg.FEED_MAIN_TITLE = "Config graph title ";
-/** @export */ Blockly.Msg.FEED_MAIN_TITLE_TOOLTIP = "Send data to config graph title";
-/** @export */ Blockly.Msg.FEED_MAIN_TITLE_HELPURL = "";
-/** @export */ Blockly.Msg.FIELD1 = "Graph1";
-/** @export */ Blockly.Msg.FIELD2 = "Graph2";
-
-// config feed unit
-/** @export */ Blockly.Msg.FEED_UNIT_TITLE = "Config unit";
-/** @export */ Blockly.Msg.FEED_UNIT_TOOLTIP = "Send data to config field unit";
-/** @export */ Blockly.Msg.FEED_UNIT_HELPURL = "";
-
-// config feed color
-/** @export */ Blockly.Msg.FEED_COLOR_TITLE = "Config color";
-/** @export */ Blockly.Msg.FEED_COLOR_TOOLTIP = "Send data to config field color";
-/** @export */ Blockly.Msg.FEED_COLOR_HELPURL = "";
-
-// publish feed min max blocks
-/** @export */ Blockly.Msg.FEED_MINMAX_TITLE = "Config min/max value of";
-/** @export */ Blockly.Msg.FEED_MIN_TITLE = "Min :";
-/** @export */ Blockly.Msg.FEED_MAX_TITLE = "Max :";
-/** @export */ Blockly.Msg.FEED_MINMAX_TOOLTIP = "Send data to config minimum and maximum value of field";
-/** @export */ Blockly.Msg.FEED_MINMAX_HELPURL = "";
-
-// math pow additional
-/** @export */ Blockly.Msg.MATH_POW_TITLE = "^";
-/** @export */ Blockly.Msg.MATH_POW_TOOLTIP = "math pow";
-/** @export */ Blockly.Msg.MATH_POW_HELPURL = "";

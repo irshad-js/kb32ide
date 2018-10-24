@@ -70,10 +70,10 @@ const LANG_USER_INFO_ARR = [{
 	value: 'รหัสยืนยัน'
 }];
 
+const LANG_NEW_FILE = 'สร้างไฟล์';
+const LANG_NEW_FILE_TITLE = 'สร้างไฟล์ใหม่';
 const LANG_OPEN_FILE = 'เปิดไฟล์';
 const LANG_OPEN_FILE_TITLE = 'เปิดไฟล์จากพื้นที่เก็บภายในเครื่อง';
-const LANG_NEW_FILE = 'ไฟล์ใหม่';
-const LANG_NEW_FILE_TITLE = 'ไฟล์ใหม่';
 const LANG_SAVE_FILE = 'บันทึกไฟล์';
 const LANG_SAVE_FILE_TITLE = 'บันทึกไฟล์ไปยังพื้นที่เก็บภายในเครื่อง';
 const LANG_DELETE_FILE = 'ลบไฟล์';
@@ -109,8 +109,6 @@ const LANG_FILE_OVERWRITE = 'ไฟล์มีอยู่แล้ว, ต้�
 const LANG_FILE_DELETE_CONFIRM = 'ยืนยันลบไฟล์?';
 const LANG_BUILD_SUCCESS = 'สร้างโปรแกรมสำเร็จ';
 
-const LANG_NEW_FILE_CONFIRM = "ต้องการเริ่มไฟล์ใหม่ใช่หรือไม่?";
-
 const LANG_ERROR_CODE_DEFAULT = 'พบความผิดพลาด';
 const LANG_ERROR_CODE = [
 	'พบความผิดพลาด',
@@ -122,7 +120,3 @@ const LANG_DO_NOT_TURN_OFF_YOUR_DEVICE = 'กรุณาอย่าปิด�
 const LANG_UNDER_DEVELOPMENT = 'กำลังอยู่ระหว่างพัฒนา';
 
 const LANG_INSERT_MODE = 'โหมดเพิ่มเข้า';
-const LANG_WIFI_CONFIG = 'ตั้งค่า WIFI';
-const LANG_IOT_MODE = "ใช้งานไอโอที";
-const LANG_QRCODE =  "คิวอาร์โค้ด";
-const LANG_QR_CHECKING = "สแกนคิวอาร์โค้ดเพื่ออ่านค่าแม็คแอดเดรสของบอร์ด";

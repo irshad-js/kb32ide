@@ -1,13 +1,12 @@
 const fs = require('fs');
 const http = require('http');
 const express = require('express');
-const nocache = require('nocache');
 const cookieParser = require('cookie-parser');
 const bodyParser = require('body-parser');
 const jade = require('jade');
 const Log = require('./log');
 const Config = require('./config.json');
-const version = '1.23';
+const version = '1.3';
 
 module.exports = {
 	init: function(process_dir, snapshot_flag) {
@@ -26,7 +25,7 @@ module.exports = {
 		}
 
 		// check and create data directory
-		var data_dir = process_dir + '/data';
+		var data_dir = Config.process_dir + '/' + Config.ide.directories.data;
 		if (!fs.existsSync(data_dir)) {
 			fs.mkdirSync(data_dir);
 		}
@@ -45,9 +44,7 @@ module.exports = {
 			limit: '50mb'
 		}));
 
-		app.use(nocache());
 		app.use(express.static(__dirname + '/public'));
-
 		require(__dirname + '/server/routes.js')(app, Config, Log);
 
 		http.createServer(app).listen(Config.webserver.port, function() {
