@@ -370,9 +370,9 @@ module.exports = function (app, Config, Log) {
 
 		Log.i('compiling... ' + path.basename(fn));
 		var compiler;
-		if (path.basename(fn).endsWith(".c")) { // C source file ?
+		if (path.basename(fn).toLocaleLowerCase().endsWith(".c")) { // C source file ?
 			compiler = 'xtensa-esp32-elf-gcc'; // Use gcc to compile
-		} else if (path.basename(fn).endsWith(".cpp")) { // C++ source file ?
+		} else if (path.basename(fn).toLocaleLowerCase().endsWith(".cpp")) { // C++ source file ?
 			compiler = 'xtensa-esp32-elf-g++'; // Use g++ to compile
 		} else {
 			cb();
