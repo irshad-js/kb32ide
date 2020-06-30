@@ -369,8 +369,17 @@ module.exports = function (app, Config, Log) {
 		var fn_obj = output_dir + '/' + path.basename(fn.substr(0, fn.lastIndexOf('.')) + '.o');
 
 		Log.i('compiling... ' + path.basename(fn));
+		var compiler;
+		if (path.basename(fn).endsWith(".c")) { // C source file ?
+			compiler = 'xtensa-esp32-elf-gcc'; // Use gcc to compile
+		} else if (path.basename(fn).endsWith(".cpp")) { // C++ source file ?
+			compiler = 'xtensa-esp32-elf-g++'; // Use g++ to compile
+		} else {
+			cb();
+			return;
+		}
 		// var cmd = util.format('"%s/xtensa-esp32-elf-c++" -std=gnu++11 -fno-rtti -Og -ggdb -ffunction-sections -fdata-sections -fstrict-volatile-bitfields -mlongcalls -nostdlib -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-but-set-variable -Wno-error=unused-variable -Wno-error=deprecated-declarations -Wextra -Wno-unused-parameter -Wno-sign-compare -fno-exceptions -DESP_PLATFORM -D IDF_VER=\'""\' -MMD -MP  -Wno-unused-variable -Wno-unused-value -DESP32=1 -DWITH_POSIX -DMBEDTLS_CONFIG_FILE=\'"mbedtls/esp_config.h"\' -DHAVE_CONFIG_H -Iesp32/lib/release/netpie/include %s %s -c "%s" -o "%s"', toolchain_dir, cflags, plugins_includes_switch, fn, fn_obj);
-		var cmd = `"${toolchain_dir}/xtensa-esp32-elf-c++" -std=gnu++11 -fno-rtti -Og -ggdb -ffunction-sections -fdata-sections -fstrict-volatile-bitfields -mlongcalls -nostdlib -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-but-set-variable -Wno-error=unused-variable -Wno-error=deprecated-declarations -Wextra -Wno-unused-parameter -Wno-sign-compare -fno-exceptions -DESP_PLATFORM -D IDF_VER=\'""\' -MMD -MP  -Wno-unused-variable -Wno-unused-value -DARDUINO=10800 -DESP32=1 -DARDUINO_ARCH_ESP32=1 -DWITH_POSIX -DMBEDTLS_CONFIG_FILE=\'"mbedtls/esp_config.h"\' -DHAVE_CONFIG_H ${cflags} ${ldflags} ${plugins_includes_switch} -c ${fn} -o ${fn_obj}`;
+		var cmd = `"${toolchain_dir}/${compiler}" -std=gnu++11 -fno-rtti -Og -ggdb -ffunction-sections -fdata-sections -fstrict-volatile-bitfields -mlongcalls -nostdlib -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-but-set-variable -Wno-error=unused-variable -Wno-error=deprecated-declarations -Wextra -Wno-unused-parameter -Wno-sign-compare -fno-exceptions -DESP_PLATFORM -D IDF_VER=\'""\' -MMD -MP  -Wno-unused-variable -Wno-unused-value -DARDUINO=10800 -DESP32=1 -DARDUINO_ARCH_ESP32=1 -DWITH_POSIX -DMBEDTLS_CONFIG_FILE=\'"mbedtls/esp_config.h"\' -DHAVE_CONFIG_H ${cflags} ${ldflags} ${plugins_includes_switch} -c ${fn} -o ${fn_obj}`;
 		exec(ospath(cmd), { cwd: __dirname + '/../..' }, (err, stdout, stderr) => {
 			if (err) {
 				// compile error
