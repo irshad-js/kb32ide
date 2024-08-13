@@ -87,7 +87,8 @@ Blockly.JavaScript['feed_minmax'] = function(block) {
 
 Blockly.JavaScript['push_notification'] = function(block) {
   var text_topic_msg = block.getFieldValue('topic_msg');
-  var text_message_msg = block.getFieldValue('message_msg');
-  var code = 'kbiot_push("'+ text_topic_msg +'", "' + text_message_msg + '");\n';
+  var text_message_msg = Blockly.JavaScript.valueToCode(block, 'VALUE', Blockly.JavaScript.ORDER_ASSIGNMENT) || '0';
+  var code = 'kbiot_push("'+ text_topic_msg +'", ' + text_message_msg + ');\n';
   return code;
 };
+
