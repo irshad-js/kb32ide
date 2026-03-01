@@ -163,7 +163,7 @@ module.exports = function (app, Config, Log) {
 		}
 	});
 
-	app.post('/setclock', function (req, res) {
+	app.post('/setclock', async function (req, res) {
 		Log.i('setting board real time clock...');
 		try {
 			var port_name = req.body['port_name'];
@@ -180,30 +180,92 @@ module.exports = function (app, Config, Log) {
 				autoOpen: false
 			});
 
-			serialport.open(function (err) {
-				if (err) throw err;
+			const maxRetries = 5;
+			let success = false;
+			let lastError = null;
 
-				serialport.write('rtc set ' + tx_str + '\n', function (err) {
-					if (err) {
-						console.log('Error on write: ', err.message);
-					}
-					// delay close port
-					setTimeout(function () {
-						serialport.close();
-
-						res.setHeader('Content-Type', 'application/json');
-						res.status(200);
-						res.send(JSON.stringify(null));
-					}, 500);
+			function openPort() {
+				return new Promise((resolve, reject) => {
+					serialport.open((err) => {
+						if (err) reject(err);
+						else resolve();
+					});
 				});
-			});
+			}
+
+			function writeAndVerify(attempt) {
+				return new Promise((resolve, reject) => {
+					let timer;
+					const dataListener = (data) => {
+						const response = data.toString();
+						if (response.includes('ok')) {
+							clearTimeout(timer);
+							serialport.removeListener('data', dataListener);
+							resolve(true);
+						}
+					};
+
+					serialport.on('data', dataListener);
+
+					serialport.write('rtc set ' + tx_str + '\n', (err) => {
+						if (err) {
+							serialport.removeListener('data', dataListener);
+							reject(err);
+							return;
+						}
+
+						timer = setTimeout(() => {
+							serialport.removeListener('data', dataListener);
+							reject(new Error('Timeout waiting for response (Attempt ' + attempt + ')'));
+						}, 1000); // 1000ms timeout per request
+					});
+				});
+			}
+
+			try {
+				await openPort();
+
+				for (let attempt = 1; attempt <= maxRetries; attempt++) {
+					try {
+						Log.i('Attempt ' + attempt + ' to set RTC...');
+						await writeAndVerify(attempt);
+						success = true;
+						Log.i('RTC set successfully on attempt ' + attempt);
+						break;
+					} catch (err) {
+						lastError = err;
+						Log.i('RTC set attempt ' + attempt + ' failed: ' + err.message);
+						if (attempt < maxRetries) {
+							// Optional: small delay before retry
+							await new Promise(r => setTimeout(r, 100));
+						}
+					}
+				}
+
+				// Final delay before closing port to ensure buffers are clear
+				setTimeout(() => {
+					serialport.close();
+				}, 100);
+
+				if (success) {
+					res.setHeader('Content-Type', 'application/json');
+					res.status(200).send(JSON.stringify(null));
+				} else {
+					throw lastError || new Error('Failed after ' + maxRetries + ' attempts');
+				}
+
+			} catch (err) {
+				if (serialport.isOpen) {
+					serialport.close();
+				}
+				throw err;
+			}
+
 		} catch (err) {
 			console.log(err);
-			// response with json format (ajax post dataType is json)
 			res.setHeader('Content-Type', 'application/json');
-			res.status(400);
-			res.send(JSON.stringify({
-				result: err
+			res.status(400).send(JSON.stringify({
+				result: err.message || err
 			}));
 		}
 	});
