@@ -349,7 +349,7 @@ Blockly.JavaScript['music_set_tempo'] = function(block) {
 // =============================================================================
 Blockly.JavaScript['sensor_lm73'] = function(block) {
 	return [
-		'(lm73_0.error() ? lm73_1.get() : lm73_0.get())',
+		'ntc.get()',
 		Blockly.JavaScript.ORDER_ATOMIC
 	];
 };

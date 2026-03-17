@@ -756,7 +756,7 @@ module.exports = function (app, Config, Log) {
 			'#include "ldr.h"\n' +
 			'#include "sound.h"\n' +
 			'#include "ht16k33.h"\n' +
-			'#include "lm73.h"\n' +
+			'#include "ntc.h"\n' +
 			'#include "mcp7940n.h"\n' +
 			'#include <math.h>\n' +
 			plugins_includes_code +
@@ -789,7 +789,7 @@ module.exports = function (app, Config, Log) {
 			'SOUND sound = SOUND();\n' +
 			'// i2c devices\n' +
 			'HT16K33 ht16k33 = HT16K33(0, HT16K33_ONBOARD_ADDR);\n' +
-			'LM73 lm73 = LM73(0, LM73_1_ONBOARD_ADDR);\n' +
+			'NTC ntc = NTC();\n' +
 			'MCP7940N mcp7940n = MCP7940N(0, MCP7940N_ONBOARD_ADDR);\n' +
 			'\n' +
 			'// ==================================================================================\n' +
@@ -824,11 +824,11 @@ module.exports = function (app, Config, Log) {
 			'  devman_add((char *)"ports", DEV_IO, &ports);\n' +
 			'  devman_add((char *)"button12", DEV_IO, &button12);\n' +
 			'  devman_add((char *)"ldr", DEV_IO, &ldr);\n' +
+			'  devman_add((char *)"ntc", DEV_IO, &ntc);\n' +
 			'  devman_add((char *)"sound", DEV_IO, &sound);\n' +
 			'  // i2c0 devices\n' +
 			'  devman_add((char *)"ht16k33", DEV_I2C0, &ht16k33);\n' +
 			'  // i2c1 devices\n' +
-			'  devman_add((char *)"lm73", DEV_I2C1, &lm73);\n' +
 			'  devman_add((char *)"mcp7940n", DEV_I2C1, &mcp7940n);\n' +
 			'\n' +
 			'  // ================================================================================\n' +
